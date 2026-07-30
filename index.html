@@ -67,11 +67,12 @@
     </a>
 
     <nav class="main-nav" aria-label="เมนูหลัก">
-      <a href="#collections">Collections</a>
-      <a href="#eyewear">Eyewear</a>
-      <a href="#experience">Vision Lab</a>
+      <a href="#story">Story</a>
+      <a href="#values">Values</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#showroom">Showroom</a>
       <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
+      <a href="#visit">Visit</a>
     </nav>
 
     <div class="header-actions">
@@ -97,11 +98,18 @@
       <span class="lab" style="font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; color:var(--gold);">VISION LAB</span>
       <button class="drawer-close" data-drawer-close aria-label="ปิดเมนู">&times;</button>
     </div>
+    <a href="#story" class="drawer-link" data-drawer-close>Our Story</a>
+    <a href="#philosophy" class="drawer-link" data-drawer-close>Our Philosophy</a>
+    <a href="#values" class="drawer-link" data-drawer-close>Core Values</a>
     <a href="#collections" class="drawer-link" data-drawer-close>Collections</a>
-    <a href="#eyewear" class="drawer-link" data-drawer-close>Eyewear</a>
+    <a href="#brands" class="drawer-link" data-drawer-close>Authorized Brands</a>
+    <a href="#catalog" class="drawer-link" data-drawer-close>Product Showcase</a>
     <a href="#experience" class="drawer-link" data-drawer-close>Vision Lab</a>
+    <a href="#showroom" class="drawer-link" data-drawer-close>Our Showroom</a>
     <a href="#reviews" class="drawer-link" data-drawer-close>Reviews</a>
-    <a href="#contact" class="drawer-link" data-drawer-close>Contact</a>
+    <a href="#tiktok" class="drawer-link" data-drawer-close>TikTok</a>
+    <a href="#faq" class="drawer-link" data-drawer-close>FAQ</a>
+    <a href="#visit" class="drawer-link" data-drawer-close>Visit Us</a>
     <a href="#" class="btn btn-line btn-full drawer-cta" data-line-cta data-source="line_click_header" aria-label="ปรึกษาเราผ่าน LINE — เปิดแท็บใหม่">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
       ปรึกษาเราผ่าน LINE
@@ -159,11 +167,27 @@
 </div>
 
 <!-- ============================================================
+     BEST SELLERS
+============================================================ -->
+<section class="section reveal" id="bestsellers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°01</span><span class="line"></span>BEST SELLERS</div>
+        <h2 class="section-title">สินค้า<span class="accent">ขายดี</span></h2>
+      </div>
+      <p class="section-sub">รุ่นยอดนิยมที่ลูกค้าเลือกมากที่สุด คัดมาให้แล้วจากทุกหมวดหมู่</p>
+    </div>
+    <div class="bestseller-grid" id="bestsellerGrid"><!-- rendered by JS from PRODUCTS where bestSeller:true --></div>
+  </div>
+</section>
+
+<!-- ============================================================
      TRUST FEATURES
 ============================================================ -->
 <section class="section trust-section reveal">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">N°01</span><span class="line"></span>WHY VISION LAB</div>
+    <div class="eyebrow"><span class="num">N°02</span><span class="line"></span>WHY VISION LAB</div>
     <h2 class="section-title">ทุกคำแนะนำ เริ่มจาก<span class="accent">ความเข้าใจในตัวคุณ</span></h2>
   </div>
   <div class="wrap">
@@ -198,13 +222,58 @@
 </section>
 
 <!-- ============================================================
+     OUR STORY
+============================================================ -->
+<section class="section story-section reveal" id="story">
+  <div class="wrap story-grid">
+    <div class="story-media">
+      <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=900&auto=format&fit=crop" alt="กรอบแว่นตาซิกเนเจอร์สีดำเงางามของ Ray & Co, Vision Lab" loading="lazy">
+    </div>
+    <div class="story-text">
+      <div class="eyebrow"><span class="num">N°03</span><span class="line"></span>OUR STORY</div>
+      <h2 class="section-title">ทุกลำแสง<span class="accent"> มีเรื่องราวของมันเอง</span></h2>
+      <p>เราเชื่อว่าทุกคนมองเห็นโลกผ่าน "แสง" ในแบบของตัวเอง คำว่า <strong>Ray</strong> ไม่ได้หมายถึงเพียงลำแสง แต่คือทุกช่วงเวลาที่เราได้มองเห็นสิ่งสำคัญในชีวิต — รอยยิ้ม คนที่รัก และความสำเร็จ ส่วน <strong>&amp; Co,</strong> คือเพื่อนร่วมทางที่อยู่เคียงข้างทุกการมองเห็นของคุณ ไม่ใช่แค่ผู้ขาย</p>
+      <p>ที่ Vision Lab เราคัดสรรกรอบแว่น เลนส์ และการตรวจวัดสายตาอย่างพิถีพิถัน เพื่อให้แว่นแต่ละคู่สะท้อนทั้งตัวตนและคุณภาพการมองเห็นของเจ้าของอย่างแท้จริง</p>
+      <a href="#catalog" class="btn btn-outline">สำรวจคอลเลกชันของเรา</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OUR PHILOSOPHY
+============================================================ -->
+<section class="philosophy-section reveal" id="philosophy">
+  <div class="wrap">
+    <div class="eyebrow on-dark"><span class="num">N°04</span><span class="line"></span>OUR PHILOSOPHY</div>
+    <p class="philosophy-quote">Vision creates identity — ทุกการมองเห็น<span class="accent"> สร้างตัวตน</span><br class="hide-mobile">ทุกกรอบแว่น ควรเป็นส่วนหนึ่งของเรื่องราวชีวิตคุณ</p>
+    <p class="philosophy-mission">พันธกิจของเราคือการเป็นแบรนด์แว่นตาพรีเมียมที่ช่วยให้ทุกคนมองเห็นได้ไกลขึ้น ใช้ชีวิตอย่างมั่นใจ และแสดงออกถึงตัวตนผ่านงานดีไซน์ที่ไม่มีวันตกยุค</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     CORE VALUES
+============================================================ -->
+<section class="section reveal" id="values">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°05</span><span class="line"></span>CORE VALUES</div>
+        <h2 class="section-title">ทำไมต้องเลือก<span class="accent"> Ray &amp; Co</span></h2>
+      </div>
+      <p class="section-sub">ห้าหลักการที่เราไม่เคยประนีประนอม ในทุกกรอบแว่นที่ส่งถึงมือคุณ</p>
+    </div>
+    <div class="values-grid" id="valuesGrid"><!-- rendered by JS from CORE_VALUES --></div>
+  </div>
+</section>
+
+<!-- ============================================================
      COLLECTIONS
 ============================================================ -->
 <section class="section reveal" id="collections">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="eyebrow"><span class="num">N°02</span><span class="line"></span>COLLECTIONS</div>
+        <div class="eyebrow"><span class="num">N°06</span><span class="line"></span>COLLECTIONS</div>
         <h2 class="section-title">เลือกคอลเลกชันที่<span class="accent">ตรงกับตัวตนคุณ</span></h2>
       </div>
       <p class="section-sub">แต่ละคอลเลกชันถูกออกแบบมาเพื่อไลฟ์สไตล์ที่แตกต่างกัน ตั้งแต่การทำงานทุกวันไปจนถึงโอกาสพิเศษ</p>
@@ -219,7 +288,7 @@
         <div class="collection-body">
           <h3>Ray Noir</h3>
           <p>กรอบดำคลาสสิก เส้นสายคมชัด เหมาะกับการทำงานทุกวัน</p>
-          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#catalog" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </article>
 
@@ -231,7 +300,7 @@
         <div class="collection-body">
           <h3>Atelier Light</h3>
           <p>กรอบบาง น้ำหนักเบา สำหรับผู้ที่ใส่แว่นตลอดวัน</p>
-          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#catalog" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </article>
 
@@ -243,7 +312,7 @@
         <div class="collection-body">
           <h3>Heritage Tortoise</h3>
           <p>ลวดลายกระคลาสสิก อบอุ่น เหมาะกับทุกโอกาส</p>
-          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#catalog" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </article>
     </div>
@@ -251,16 +320,39 @@
 </section>
 
 <!-- ============================================================
-     EYEWEAR CARDS
+     AUTHORIZED BRANDS
 ============================================================ -->
-<section class="section eyewear-section reveal" id="eyewear">
+<section class="section brands-section reveal" id="brands">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <div class="eyebrow"><span class="num">N°03</span><span class="line"></span>FEATURED FRAMES</div>
-        <h2 class="section-title">รุ่นแนะนำจาก<span class="accent">Vision Lab</span></h2>
+        <div class="eyebrow"><span class="num">N°07</span><span class="line"></span>AUTHORIZED BRANDS</div>
+        <h2 class="section-title">แบรนด์ที่<span class="accent">เราจำหน่าย</span></h2>
       </div>
-      <p class="section-sub">ทุกรุ่นสามารถสอบถามสี ขนาด และสถานะสินค้าเพิ่มเติมได้โดยตรงผ่าน LINE</p>
+      <p class="section-sub">Ray &amp; Co เป็นตัวแทนจำหน่ายอย่างเป็นทางการ คัดสรรแบรนด์แว่นตาชั้นนำมาให้คุณเลือก</p>
+    </div>
+    <div class="brands-grid" id="brandsGrid"><!-- rendered by JS from AUTHORIZED_BRANDS --></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCT SHOWCASE (formerly "Eyewear Cards")
+============================================================ -->
+<section class="section eyewear-section reveal" id="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°08</span><span class="line"></span>PRODUCT SHOWCASE</div>
+        <h2 class="section-title">สินค้า<span class="accent">ทั้งหมด</span></h2>
+      </div>
+      <p class="section-sub">คัดสรรกรอบแว่นจากคอลเลกชันของเรา — สนใจชิ้นไหน สอบถามสต็อกและราคาผ่าน LINE ได้ทันที</p>
+    </div>
+
+    <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="กรองสินค้าตามหมวดหมู่">
+      <button class="catalog-tab active" data-filter="all" role="tab" aria-selected="true">ทั้งหมด</button>
+      <button class="catalog-tab" data-filter="signature" role="tab" aria-selected="false">ซิกเนเจอร์</button>
+      <button class="catalog-tab" data-filter="sunglasses" role="tab" aria-selected="false">แว่นกันแดด</button>
+      <button class="catalog-tab" data-filter="optical" role="tab" aria-selected="false">แว่นสายตา</button>
     </div>
 
     <div class="eyewear-grid" id="eyewearGrid"><!-- rendered by JS from PRODUCTS below --></div>
@@ -273,7 +365,7 @@
 <section class="section dark-section reveal" id="experience">
   <div class="spotlight-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="eyebrow"><span class="num">N°04</span><span class="line"></span>THE PROCESS</div>
+    <div class="eyebrow"><span class="num">N°09</span><span class="line"></span>THE PROCESS</div>
     <h2 class="section-title">THE VISION LAB<span class="accent"> EXPERIENCE</span></h2>
     <p class="section-sub">Precision care. Personal style. A clearer way to find the frame that fits you.</p>
 
@@ -296,13 +388,29 @@
 </section>
 
 <!-- ============================================================
+     OUR SHOWROOM
+============================================================ -->
+<section class="section showroom-section reveal" id="showroom">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°10</span><span class="line"></span>OUR SHOWROOM</div>
+        <h2 class="section-title">บรรยากาศ<span class="accent">ภายในร้าน</span></h2>
+      </div>
+      <p class="section-sub">แวะมาสัมผัสประสบการณ์เลือกแว่นตาด้วยตัวเองที่โชว์รูมของเรา พร้อมทีมงานให้คำแนะนำอย่างใกล้ชิด</p>
+    </div>
+    <div class="showroom-grid" id="showroomGrid"><!-- rendered by JS from SHOWROOM_IMAGES --></div>
+  </div>
+</section>
+
+<!-- ============================================================
      LINE CONSULTATION SECTION
 ============================================================ -->
 <section class="section line-consult-section reveal">
   <div class="wrap">
     <div class="consult-grid">
       <div>
-        <div class="eyebrow"><span class="num">N°05</span><span class="line"></span>PERSONAL STYLING</div>
+        <div class="eyebrow"><span class="num">N°11</span><span class="line"></span>PERSONAL STYLING</div>
         <h2 class="section-title">ให้เราช่วยเลือกแว่น<br>ที่<span class="accent">เหมาะกับคุณ</span></h2>
         <p class="section-sub">ยังไม่แน่ใจว่ากรอบแบบไหนเหมาะกับใบหน้า บุคลิก หรือการใช้งานของคุณ? ส่งรูปหน้าหรือภาพแว่นที่สนใจมาให้ทีม Vision Lab ช่วยแนะนำผ่าน LINE ได้โดยตรง</p>
 
@@ -337,7 +445,7 @@
 ============================================================ -->
 <section class="section reveal">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">N°06</span><span class="line"></span>WHY LINE</div>
+    <div class="eyebrow"><span class="num">N°12</span><span class="line"></span>WHY LINE</div>
     <h2 class="section-title">คุยกับทีมงานได้ <span class="accent">ทุกเรื่องเกี่ยวกับแว่นของคุณ</span></h2>
     <p class="section-sub">เราให้ข้อมูลอย่างตรงไปตรงมา ไม่กล่าวอ้างเกินจริง — ทุกการสอบถามผ่าน LINE ไม่มีข้อผูกมัดใดๆ</p>
 
@@ -359,7 +467,7 @@
 ============================================================ -->
 <section class="section reviews-section reveal" id="reviews">
   <div class="wrap">
-    <div class="eyebrow"><span class="num">N°07</span><span class="line"></span>REVIEWS</div>
+    <div class="eyebrow"><span class="num">N°13</span><span class="line"></span>REVIEWS</div>
     <span class="mock-flag" data-mock-flag>MOCK DATA — โปรดเปลี่ยนเป็นรีวิวจริงก่อนเปิดใช้งาน</span>
     <h2 class="section-title" style="margin-bottom:44px;">ลูกค้าของเรา<span class="accent"> พูดว่าอย่างไร</span></h2>
 
@@ -376,13 +484,92 @@
 </section>
 
 <!-- ============================================================
+     FOLLOW US ON TIKTOK
+============================================================ -->
+<section class="section tiktok-section reveal" id="tiktok">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°14</span><span class="line"></span>FOLLOW US</div>
+        <h2 class="section-title">ส่องคลิป<span class="accent">ล่าสุด</span></h2>
+      </div>
+      <p class="section-sub">อัปเดตลุคใหม่ๆ และเบื้องหลังจากร้านของเรา แล้วแอด LINE มาเลือกแว่นที่ถูกใจ</p>
+    </div>
+
+    <div class="tiktok-grid" id="tiktokGrid"><!-- rendered by JS — placeholder thumbnails, แทนที่ด้วยคลิปจริง --></div>
+
+    <div class="tiktok-cta">
+      <a href="#" id="tiktokFollowBtn" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        ติดตามบน TikTok
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section class="section faq-section reveal" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°15</span><span class="line"></span>FAQ</div>
+        <h2 class="section-title">คำถาม<span class="accent">ที่พบบ่อย</span></h2>
+      </div>
+      <p class="section-sub">ยังมีคำถามอื่นที่ไม่พบคำตอบที่นี่? แอด LINE สอบถามทีมงานได้ตลอดเวลา</p>
+    </div>
+    <div class="faq-list" id="faqList"><!-- rendered by JS from FAQ_ITEMS --></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISIT US
+============================================================ -->
+<section class="section visit-section reveal" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°16</span><span class="line"></span>VISIT US</div>
+        <h2 class="section-title">แวะมาที่<span class="accent">ร้านของเรา</span></h2>
+      </div>
+      <p class="section-sub">ไม่รับสั่งซื้อผ่านหน้าเว็บไซต์ — สอบถามสต็อก ราคา และนัดหมายเข้าร้านผ่าน LINE ได้ตลอดเวลาทำการ</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-map">
+        <iframe id="visitMapFrame" src="" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="แผนที่ร้าน Ray &amp; Co, Vision Lab"></iframe>
+      </div>
+      <div class="visit-info">
+        <div class="visit-info-item">
+          <h4>ที่อยู่ร้าน</h4>
+          <p id="visitAddress">ที่อยู่ร้าน — โปรดแก้ไขข้อมูลจริง</p>
+        </div>
+        <div class="visit-info-item">
+          <h4>เวลาทำการ</h4>
+          <p id="visitHours">เวลาทำการ — โปรดแก้ไขข้อมูลจริง</p>
+        </div>
+        <div class="visit-info-item">
+          <h4>โทรศัพท์</h4>
+          <p id="visitPhone">0X-XXX-XXXX</p>
+        </div>
+        <a href="#" class="btn btn-line btn-full" data-line-cta data-source="line_click_footer" aria-label="แอด LINE เพื่อสอบถามหรือแจ้งเข้าร้าน — เปิดแท็บใหม่">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          แอด LINE ก่อนเข้าร้าน
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
      APPOINTMENT CTA + SHORT FORM → LINE
 ============================================================ -->
 <section class="section appointment-section reveal" id="appointment">
   <div class="wrap">
     <div class="appt-grid">
       <div class="appt-copy">
-        <div class="eyebrow"><span class="num">N°08</span><span class="line"></span>APPOINTMENT</div>
+        <div class="eyebrow"><span class="num">N°17</span><span class="line"></span>APPOINTMENT</div>
         <h2>YOUR VISION DESERVES<span class="accent"> PERSONAL ATTENTION</span></h2>
         <p>พูดคุยกับทีม Vision Lab เพื่อขอคำแนะนำ นัดทดลองแว่น หรือนัดตรวจสายตาผ่าน LINE กรอกข้อมูลสั้นๆ ด้านขวา แล้วเราจะเตรียมข้อความให้คุณส่งต่อใน LINE ทันที</p>
         <a href="#" class="btn btn-line" data-line-cta data-source="line_click_appointment" aria-label="นัดหมายผ่าน LINE โดยตรง — เปิดแท็บใหม่">
@@ -478,10 +665,14 @@
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
+        <a href="#story">Our Story</a>
+        <a href="#values">Core Values</a>
         <a href="#collections">Collections</a>
-        <a href="#eyewear">Eyewear</a>
-        <a href="#experience">Vision Lab</a>
+        <a href="#brands">Brands</a>
+        <a href="#catalog">Product Showcase</a>
+        <a href="#showroom">Showroom</a>
         <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -532,6 +723,10 @@
 <script src="js/config.js"></script>
 <script src="js/products.js"></script>
 <script src="js/reviews.js"></script>
+<script src="js/values.js"></script>
+<script src="js/brands.js"></script>
+<script src="js/showroom.js"></script>
+<script src="js/faq.js"></script>
 <script src="js/line-utils.js"></script>
 <script src="js/main.js"></script>
 </body>

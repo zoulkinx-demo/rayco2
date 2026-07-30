@@ -20,16 +20,27 @@ document.querySelectorAll("[data-line-cta]").forEach(el => {
   });
 });
 
-/* ---- RENDER PRODUCT CARDS ---- */
-const eyewearGrid = document.getElementById("eyewearGrid");
-PRODUCTS.forEach(p => {
+/* ---- RENDER PRODUCT CARDS (Product Showcase + Best Sellers) ----
+   ใช้ฟังก์ชันเดียวกันสร้างการ์ดทั้งสอง Section เพื่อไม่ให้โครงสร้าง
+   HTML ของการ์ดสินค้าเพี้ยนไปคนละแบบ
+------------------------------------------------------------------------ */
+function formatTHB(amount){
+  return new Intl.NumberFormat("th-TH").format(amount);
+}
+
+function buildProductCard(p, { rank } = {}){
   const card = document.createElement("article");
   card.className = "eyewear-card";
+  card.dataset.category = p.category || "";
   card.innerHTML = `
+    ${rank ? `<span class="eyewear-rank">0${rank}</span>` : ""}
     <span class="eyewear-label">${p.label}</span>
     <div class="eyewear-media"><img src="${p.image}" alt="แว่นตารุ่น ${p.name} จากคอลเลกชัน ${p.collection}" loading="lazy"></div>
     <h3>${p.name}</h3>
     <div class="eyewear-spec">${p.spec}</div>
+    ${p.description ? `<p class="eyewear-desc">${p.description}</p>` : ""}
+    ${typeof p.price === "number" ? `<div class="eyewear-price">฿${formatTHB(p.price)}</div>` : ""}
+    ${p.popularityNote ? `<p class="eyewear-popularity">${p.popularityNote}</p>` : ""}
     <div class="eyewear-actions">
       <button class="btn btn-outline" data-detail-btn aria-label="ดูรายละเอียดแว่นรุ่น ${p.name}">ดูรายละเอียด</button>
       <a href="#" class="btn btn-line" data-product-line-btn aria-label="สอบถามแว่นรุ่น ${p.name} ผ่าน LINE — เปิดแท็บใหม่">
@@ -46,9 +57,40 @@ PRODUCTS.forEach(p => {
     const message = createLineMessage({ type: "product", productName: p.name, collectionName: p.collection });
     openLine({ source: "line_click_eyewear_detail", itemName: p.name, message });
   });
-  eyewearGrid.appendChild(card);
   initCardTilt(card);
-});
+  return card;
+}
+
+/* Product Showcase — full catalog with category tabs */
+const eyewearGrid = document.getElementById("eyewearGrid");
+PRODUCTS.forEach(p => eyewearGrid.appendChild(buildProductCard(p)));
+
+const catalogTabs = document.getElementById("catalogTabs");
+if (catalogTabs){
+  catalogTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".catalog-tab");
+    if (!btn) return;
+    catalogTabs.querySelectorAll(".catalog-tab").forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    const filter = btn.dataset.filter;
+    eyewearGrid.querySelectorAll(".eyewear-card").forEach(card => {
+      const show = filter === "all" || card.dataset.category === filter;
+      card.style.display = show ? "" : "none";
+    });
+  });
+}
+
+/* Best Sellers — same product data, filtered + ranked */
+const bestsellerGrid = document.getElementById("bestsellerGrid");
+if (bestsellerGrid){
+  PRODUCTS.filter(p => p.bestSeller).forEach((p, i) => {
+    bestsellerGrid.appendChild(buildProductCard(p, { rank: i + 1 }));
+  });
+}
 
 /* ---- RENDER REVIEWS (mock, toggleable via SHOW_MOCK_REVIEWS in config.js) ---- */
 const reviewsSection = document.getElementById("reviews");
@@ -73,6 +115,107 @@ if (SHOW_MOCK_REVIEWS) {
 } else {
   reviewsSection.style.display = "none";
 }
+
+/* ---- RENDER CORE VALUES ---- */
+const valuesGrid = document.getElementById("valuesGrid");
+if (valuesGrid){
+  CORE_VALUES.forEach(v => {
+    const item = document.createElement("div");
+    item.className = "value-item";
+    item.innerHTML = `
+      <h3>${v.title}</h3>
+      <span class="value-th">${v.th}</span>
+      <p>${v.desc}</p>
+    `;
+    valuesGrid.appendChild(item);
+  });
+}
+
+/* ---- RENDER AUTHORIZED BRANDS ----
+   ซ่อน Section ทั้งหมดถ้า SHOW_AUTHORIZED_BRANDS เป็น false (js/config.js)
+   จนกว่าจะแก้รายชื่อใน js/brands.js ให้ตรงกับความจริง
+------------------------------------------------------------------------ */
+const brandsSection = document.querySelector(".brands-section");
+const brandsGrid = document.getElementById("brandsGrid");
+if (brandsGrid){
+  if (typeof SHOW_AUTHORIZED_BRANDS !== "undefined" && !SHOW_AUTHORIZED_BRANDS){
+    if (brandsSection) brandsSection.style.display = "none";
+  } else {
+    AUTHORIZED_BRANDS.forEach(name => {
+      const cell = document.createElement("div");
+      cell.className = "brand-cell";
+      cell.textContent = name;
+      brandsGrid.appendChild(cell);
+    });
+  }
+}
+
+/* ---- RENDER SHOWROOM GALLERY ---- */
+const showroomGrid = document.getElementById("showroomGrid");
+if (showroomGrid){
+  SHOWROOM_IMAGES.forEach(s => {
+    const fig = document.createElement("figure");
+    fig.className = "showroom-item";
+    fig.innerHTML = `
+      <img src="${s.image}" alt="${s.caption} — Ray & Co, Vision Lab" loading="lazy">
+      <figcaption>${s.caption}</figcaption>
+    `;
+    showroomGrid.appendChild(fig);
+  });
+}
+
+/* ---- RENDER TIKTOK PLACEHOLDER GRID ----
+   ยังไม่มี Embed คลิปจริง (ต้องมี URL คลิปจริงก่อน) — ตอนนี้แสดงเป็น
+   การ์ดตัวอย่างที่กดแล้วพาไปหน้าโปรไฟล์ TikTok ตาม tiktokUrl ใน config.js
+------------------------------------------------------------------------ */
+const tiktokGrid = document.getElementById("tiktokGrid");
+if (tiktokGrid){
+  const placeholderCount = 4;
+  for (let i = 0; i < placeholderCount; i++){
+    const cell = document.createElement("a");
+    cell.className = "tiktok-cell";
+    cell.href = SITE_CONFIG.tiktokUrl;
+    cell.target = "_blank";
+    cell.rel = "noopener noreferrer";
+    cell.setAttribute("aria-label", "ดูคลิปบน TikTok — เปิดแท็บใหม่");
+    cell.innerHTML = `
+      <span class="tiktok-play" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span class="tiktok-placeholder-label">แทนที่ด้วยคลิปจริง</span>
+    `;
+    tiktokGrid.appendChild(cell);
+  }
+}
+const tiktokFollowBtn = document.getElementById("tiktokFollowBtn");
+if (tiktokFollowBtn) tiktokFollowBtn.href = SITE_CONFIG.tiktokUrl;
+
+/* ---- RENDER FAQ ACCORDION (native <details>/<summary> — ไม่ต้องใช้ JS toggle) ---- */
+const faqList = document.getElementById("faqList");
+if (faqList){
+  FAQ_ITEMS.forEach((item, i) => {
+    const details = document.createElement("details");
+    details.className = "faq-item";
+    if (i === 0) details.open = true;
+    details.innerHTML = `
+      <summary>${item.q}</summary>
+      <p>${item.a}</p>
+    `;
+    faqList.appendChild(details);
+  });
+}
+
+/* ---- VISIT US — populate map + address/hours/phone from SITE_CONFIG ---- */
+const visitMapFrame = document.getElementById("visitMapFrame");
+if (visitMapFrame){
+  visitMapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(SITE_CONFIG.storeMapQuery)}&output=embed`;
+}
+const visitAddress = document.getElementById("visitAddress");
+const visitHours = document.getElementById("visitHours");
+const visitPhone = document.getElementById("visitPhone");
+if (visitAddress) visitAddress.textContent = SITE_CONFIG.storeAddress;
+if (visitHours) visitHours.textContent = SITE_CONFIG.openingHours;
+if (visitPhone) visitPhone.textContent = SITE_CONFIG.phoneNumber;
 
 /* ---- HEADER SCROLL STATE ---- */
 const header = document.getElementById("siteHeader");

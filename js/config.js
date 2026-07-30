@@ -14,8 +14,19 @@ const SITE_CONFIG = {
   phoneNumber: "0X-XXX-XXXX",
   emailAddress: "hello@rayandco.example",
   storeAddress: "ที่อยู่ร้าน — โปรดแก้ไขข้อมูลจริงก่อนเปิดใช้งาน",
-  openingHours: "เวลาทำการ — โปรดแก้ไขข้อมูลจริงก่อนเปิดใช้งาน"
+  openingHours: "เวลาทำการ — โปรดแก้ไขข้อมูลจริงก่อนเปิดใช้งาน",
+
+  // ใช้สร้างแผนที่ Google Maps แบบฝัง (Visit Us) — ใส่ที่อยู่จริงหรือชื่อสถานที่
+  storeMapQuery: "Bangkok, Thailand",
+
+  // TikTok ของร้าน — เปลี่ยน @YOUR_TIKTOK เป็นชื่อบัญชีจริง
+  tiktokHandle: "@YOUR_TIKTOK",
+  tiktokUrl: "https://www.tiktok.com/@YOUR_TIKTOK"
 };
 
 /* แสดง/ซ่อน Section รีวิว — เปลี่ยนเป็น false เพื่อซ่อนจนกว่าจะมีรีวิวจริง */
 const SHOW_MOCK_REVIEWS = true;
+
+/* แสดง/ซ่อน Section แบรนด์ที่จำหน่าย — เปลี่ยนเป็น false จนกว่าจะแก้
+   รายชื่อใน js/brands.js ให้ตรงกับแบรนด์ที่ร้านคุณเป็นตัวแทนจริง */
+const SHOW_AUTHORIZED_BRANDS = true;
