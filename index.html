@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ray &amp; Co, Vision Lab — Premium Eyewear &amp; Personal Vision Care</title>
+<meta name="description" content="Ray & Co, Vision Lab — Distinctive eyewear and personalized vision care. ปรึกษาเรื่องแว่นตาโดยตรงกับทีมงานผ่าน LINE">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://www.rayandco.example/">
+
+<!-- Open Graph / social preview — แก้ URL รูปและโดเมนจริงก่อนเปิดใช้งาน -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ray & Co, Vision Lab">
+<meta property="og:title" content="Ray & Co, Vision Lab — Premium Eyewear & Personal Vision Care">
+<meta property="og:description" content="Distinctive eyewear and personalized vision care, selected to complement your face, lifestyle, and identity.">
+<meta property="og:image" content="https://www.rayandco.example/assets/images/hero/og-cover.jpg">
+<meta property="og:url" content="https://www.rayandco.example/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ray & Co, Vision Lab — Premium Eyewear & Personal Vision Care">
+<meta name="twitter:description" content="Distinctive eyewear and personalized vision care, selected to complement your face, lifestyle, and identity.">
+<meta name="twitter:image" content="https://www.rayandco.example/assets/images/hero/og-cover.jpg">
+
+<!-- Favicon — monogram สร้างจาก inline SVG ไม่ต้องมีไฟล์แยก -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23B8935A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- Structured data — ช่วยให้ Google เข้าใจว่านี่คือธุรกิจแว่นตา แก้ข้อมูลจริงก่อนใช้งาน -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Optician",
+  "name": "Ray & Co, Vision Lab",
+  "description": "Distinctive eyewear and personalized vision care.",
+  "telephone": "0X-XXX-XXXX",
+  "address": { "@type": "PostalAddress", "addressCountry": "TH" },
+  "sameAs": []
+}
+</script>
+
+<!-- ============================================================
+     FONTS
+     Playfair Display = display serif (headlines) — high-contrast
+                     strokes matching the "RAY & CO," wordmark
+     Inter     = body / UI sans
+     IBM Plex Mono = "precision docket" labels — section numbers,
+                     spec strips on product cards. A small nod to
+                     optical precision (like a lens spec sheet)
+                     without ever looking clinical.
+============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#home" class="logo" aria-label="Ray & Co, Vision Lab หน้าแรก">
+      <span class="name">Ray&nbsp;&amp;&nbsp;Co,</span>
+      <span class="lab">VISION LAB</span>
+    </a>
+
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <a href="#collections">Collections</a>
+      <a href="#eyewear">Eyewear</a>
+      <a href="#experience">Vision Lab</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#" class="btn btn-line btn-sm btn-line-header-text" data-line-cta data-source="line_click_header" aria-label="ปรึกษาเรื่องแว่นตาผ่าน LINE — เปิดแท็บใหม่">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+        ปรึกษาผ่าน LINE
+      </a>
+      <a href="#" class="mobile-line-icon" data-line-cta data-source="line_click_header" aria-label="เปิด LINE เพื่อพูดคุยกับทีมงาน">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+      </a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="backdrop" data-drawer-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="เมนูมือถือ">
+    <div class="drawer-top">
+      <span class="lab" style="font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; color:var(--gold);">VISION LAB</span>
+      <button class="drawer-close" data-drawer-close aria-label="ปิดเมนู">&times;</button>
+    </div>
+    <a href="#collections" class="drawer-link" data-drawer-close>Collections</a>
+    <a href="#eyewear" class="drawer-link" data-drawer-close>Eyewear</a>
+    <a href="#experience" class="drawer-link" data-drawer-close>Vision Lab</a>
+    <a href="#reviews" class="drawer-link" data-drawer-close>Reviews</a>
+    <a href="#contact" class="drawer-link" data-drawer-close>Contact</a>
+    <a href="#" class="btn btn-line btn-full drawer-cta" data-line-cta data-source="line_click_header" aria-label="ปรึกษาเราผ่าน LINE — เปิดแท็บใหม่">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+      ปรึกษาเราผ่าน LINE
+    </a>
+  </div>
+</div>
+
+<main id="main-content">
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-text hero-enter" style="transition-delay:.05s;">
+      <span class="hero-eyebrow">PREMIUM EYEWEAR. PERSONAL VISION CARE.</span>
+      <h1>DEFINE YOUR<span class="row2">VISION</span></h1>
+      <p class="hero-desc">Distinctive eyewear and personalized vision care, selected to complement your face, lifestyle, and identity.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-line" data-line-cta data-source="line_click_hero" aria-label="ปรึกษาเรื่องแว่นผ่าน LINE — เปิดแท็บใหม่ไปยัง LINE">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          ปรึกษาเรื่องแว่นผ่าน LINE
+        </a>
+        <a href="#collections" class="btn btn-dark">EXPLORE COLLECTIONS</a>
+      </div>
+      <p class="hero-subtext"><strong>CHAT WITH OUR VISION TEAM —</strong> ส่งรูปหน้าหรือรุ่นแว่นที่สนใจมาให้ทีมงานช่วยแนะนำได้โดยตรง ปรึกษาก่อนตัดสินใจ ไม่มีข้อผูกมัด</p>
+    </div>
+    <div class="hero-visual hero-enter" style="transition-delay:.18s;">
+      <div class="hero-reticle" aria-hidden="true"></div>
+      <div class="hero-photo-frame">
+        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?q=80&w=1000&auto=format&fit=crop" alt="นางแบบสวมแว่นตาแฟชั่นจากคอลเลกชัน Ray & Co, Vision Lab">
+      </div>
+      <div class="hero-deco-block gold" aria-hidden="true"></div>
+      <div class="hero-deco-block dark" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND TICKER — decorative infinite-scroll strip
+============================================================ -->
+<div class="ticker-strip" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">PREMIUM EYEWEAR</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PERSONAL VISION CARE</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PRECISION FITTING</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PERSONALIZED CONSULTATION</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">WARRANTY &amp; AFTERCARE</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PREMIUM EYEWEAR</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PERSONAL VISION CARE</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PRECISION FITTING</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">PERSONALIZED CONSULTATION</span><span class="ticker-dot">•</span>
+    <span class="ticker-item">WARRANTY &amp; AFTERCARE</span><span class="ticker-dot">•</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     TRUST FEATURES
+============================================================ -->
+<section class="section trust-section reveal">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">N°01</span><span class="line"></span>WHY VISION LAB</div>
+    <h2 class="section-title">ทุกคำแนะนำ เริ่มจาก<span class="accent">ความเข้าใจในตัวคุณ</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Personalized Consultation</h3>
+        <p>คำแนะนำเฉพาะคุณ ตามใบหน้า ไลฟ์สไตล์ และวิถีชีวิตที่เป็นคุณ</p>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none"><path d="M2 8s3-4 10-4 10 4 10 4-3 4-10 4-10-4-10-4z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="8" r="2.4" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Carefully Selected Frames</h3>
+        <p>คัดสรรทุกกรอบจากวัสดุและแบรนด์ที่เราเชื่อมั่น</p>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Professional Vision Care</h3>
+        <p>ดูแลสายตาโดยทีมงานที่เข้าใจชีวิตประจำวันของคุณอย่างแท้จริง</p>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Precision Fitting</h3>
+        <p>ปรับพอดีใบหน้าอย่างแม่นยำ เพื่อความสบายตลอดวัน</p>
+      </div>
+      <div class="trust-item">
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <h3>Warranty and Aftercare</h3>
+        <p>รับประกันและดูแลต่อเนื่อง ตลอดอายุการใช้งานแว่นของคุณ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COLLECTIONS
+============================================================ -->
+<section class="section reveal" id="collections">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°02</span><span class="line"></span>COLLECTIONS</div>
+        <h2 class="section-title">เลือกคอลเลกชันที่<span class="accent">ตรงกับตัวตนคุณ</span></h2>
+      </div>
+      <p class="section-sub">แต่ละคอลเลกชันถูกออกแบบมาเพื่อไลฟ์สไตล์ที่แตกต่างกัน ตั้งแต่การทำงานทุกวันไปจนถึงโอกาสพิเศษ</p>
+    </div>
+
+    <div class="collections-grid">
+      <article class="collection-card">
+        <div class="collection-media">
+          <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=800&auto=format&fit=crop" alt="คอลเลกชัน Ray Noir แว่นตากรอบดำคลาสสิก">
+          <div class="collection-overlay"></div>
+        </div>
+        <div class="collection-body">
+          <h3>Ray Noir</h3>
+          <p>กรอบดำคลาสสิก เส้นสายคมชัด เหมาะกับการทำงานทุกวัน</p>
+          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="collection-card">
+        <div class="collection-media">
+          <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?q=80&w=800&auto=format&fit=crop" alt="คอลเลกชัน Atelier Light แว่นตากรอบบางน้ำหนักเบา">
+          <div class="collection-overlay"></div>
+        </div>
+        <div class="collection-body">
+          <h3>Atelier Light</h3>
+          <p>กรอบบาง น้ำหนักเบา สำหรับผู้ที่ใส่แว่นตลอดวัน</p>
+          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="collection-card">
+        <div class="collection-media">
+          <img src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?q=80&w=800&auto=format&fit=crop" alt="คอลเลกชัน Heritage Tortoise แว่นตากรอบลายกระ">
+          <div class="collection-overlay"></div>
+        </div>
+        <div class="collection-body">
+          <h3>Heritage Tortoise</h3>
+          <p>ลวดลายกระคลาสสิก อบอุ่น เหมาะกับทุกโอกาส</p>
+          <a href="#eyewear" class="collection-link">Explore Collection <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EYEWEAR CARDS
+============================================================ -->
+<section class="section eyewear-section reveal" id="eyewear">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="num">N°03</span><span class="line"></span>FEATURED FRAMES</div>
+        <h2 class="section-title">รุ่นแนะนำจาก<span class="accent">Vision Lab</span></h2>
+      </div>
+      <p class="section-sub">ทุกรุ่นสามารถสอบถามสี ขนาด และสถานะสินค้าเพิ่มเติมได้โดยตรงผ่าน LINE</p>
+    </div>
+
+    <div class="eyewear-grid" id="eyewearGrid"><!-- rendered by JS from PRODUCTS below --></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISION LAB EXPERIENCE (dark)
+============================================================ -->
+<section class="section dark-section reveal" id="experience">
+  <div class="spotlight-glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">N°04</span><span class="line"></span>THE PROCESS</div>
+    <h2 class="section-title">THE VISION LAB<span class="accent"> EXPERIENCE</span></h2>
+    <p class="section-sub">Precision care. Personal style. A clearer way to find the frame that fits you.</p>
+
+    <div class="process-list">
+      <div class="process-item"><span class="process-num">01</span><h4>Vision Consultation</h4><p>พูดคุยเกี่ยวกับไลฟ์สไตล์และความต้องการของคุณ</p></div>
+      <div class="process-item"><span class="process-num">02</span><h4>Eye Examination</h4><p>ตรวจวัดสายตาโดยทีมงานที่มีประสบการณ์</p></div>
+      <div class="process-item"><span class="process-num">03</span><h4>Frame Styling</h4><p>เลือกทรงและกรอบที่เหมาะกับใบหน้าของคุณ</p></div>
+      <div class="process-item"><span class="process-num">04</span><h4>Lens Recommendation</h4><p>แนะนำเลนส์ที่เหมาะกับการใช้งานแต่ละวัน</p></div>
+      <div class="process-item"><span class="process-num">05</span><h4>Precision Fitting</h4><p>ปรับกรอบให้พอดีกับใบหน้าอย่างแม่นยำ</p></div>
+      <div class="process-item"><span class="process-num">06</span><h4>Aftercare</h4><p>ดูแลและปรับแต่งกรอบต่อเนื่องหลังการซื้อ</p></div>
+    </div>
+
+    <div class="dark-cta">
+      <a href="#" class="btn btn-line" data-line-cta data-source="line_click_eye_exam" aria-label="นัดตรวจสายตาผ่าน LINE — เปิดแท็บใหม่">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+        นัดตรวจสายตาผ่าน LINE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINE CONSULTATION SECTION
+============================================================ -->
+<section class="section line-consult-section reveal">
+  <div class="wrap">
+    <div class="consult-grid">
+      <div>
+        <div class="eyebrow"><span class="num">N°05</span><span class="line"></span>PERSONAL STYLING</div>
+        <h2 class="section-title">ให้เราช่วยเลือกแว่น<br>ที่<span class="accent">เหมาะกับคุณ</span></h2>
+        <p class="section-sub">ยังไม่แน่ใจว่ากรอบแบบไหนเหมาะกับใบหน้า บุคลิก หรือการใช้งานของคุณ? ส่งรูปหน้าหรือภาพแว่นที่สนใจมาให้ทีม Vision Lab ช่วยแนะนำผ่าน LINE ได้โดยตรง</p>
+
+        <div class="consult-steps">
+          <div class="consult-step"><span class="dot">1</span>แอด LINE Official Account</div>
+          <div class="consult-step"><span class="dot">2</span>ส่งรูปหน้าหรือรุ่นที่สนใจ</div>
+          <div class="consult-step"><span class="dot">3</span>แจ้งลักษณะการใช้งาน</div>
+          <div class="consult-step"><span class="dot">4</span>รับคำแนะนำจากทีมงาน</div>
+          <div class="consult-step"><span class="dot">5</span>นัดเข้ามาทดลองและปรับกรอบที่ร้าน</div>
+        </div>
+
+        <a href="#" class="btn btn-line" data-line-cta data-source="line_click_hero" aria-label="เริ่มปรึกษาผ่าน LINE — เปิดแท็บใหม่">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          เริ่มปรึกษาผ่าน LINE
+        </a>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-box" aria-label="LINE QR Code placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.3"/><rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="1.3"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z" fill="currentColor"/></svg>
+        </div>
+        <p class="scan-text">Scan to add Ray &amp; Co, Vision Lab</p>
+        <p class="line-id" id="qrLineId">LINE ID: @YOUR_LINE_ID</p>
+        <a href="#" class="btn btn-line btn-full" data-line-cta data-source="line_click_hero" aria-label="เปิด LINE เพื่อพูดคุย">Add Friend</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINE BENEFITS
+============================================================ -->
+<section class="section reveal">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">N°06</span><span class="line"></span>WHY LINE</div>
+    <h2 class="section-title">คุยกับทีมงานได้ <span class="accent">ทุกเรื่องเกี่ยวกับแว่นของคุณ</span></h2>
+    <p class="section-sub">เราให้ข้อมูลอย่างตรงไปตรงมา ไม่กล่าวอ้างเกินจริง — ทุกการสอบถามผ่าน LINE ไม่มีข้อผูกมัดใดๆ</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4 16l4.5-4 3 3 4-5 4.5 6" stroke="currentColor" stroke-width="1.4"/></svg><p>ส่งภาพรุ่นที่สนใจได้ทันที</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="1.4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.4"/></svg><p>สอบถามสีและสถานะสินค้า</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.4"/></svg><p>รับคำแนะนำตามรูปหน้า</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="currentColor" stroke-width="1.4"/></svg><p>นัดตรวจสายตา</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M2 8s3-4 10-4 10 4 10 4-3 4-10 4-10-4-10-4z" stroke="currentColor" stroke-width="1.4"/></svg><p>นัดทดลองแว่น</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.4"/></svg><p>สอบถามราคาและโปรโมชั่น</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 5 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-5z" stroke="currentColor" stroke-width="1.4"/></svg><p>ติดต่อบริการหลังการขาย</p></div>
+      <div class="benefit-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H7l-3 3V4z" stroke="currentColor" stroke-width="1.4"/></svg><p>ส่งภาพกรอบที่ต้องการซ่อมหรือปรับแต่ง</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REVIEWS (mock data)
+============================================================ -->
+<section class="section reviews-section reveal" id="reviews">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">N°07</span><span class="line"></span>REVIEWS</div>
+    <span class="mock-flag" data-mock-flag>MOCK DATA — โปรดเปลี่ยนเป็นรีวิวจริงก่อนเปิดใช้งาน</span>
+    <h2 class="section-title" style="margin-bottom:44px;">ลูกค้าของเรา<span class="accent"> พูดว่าอย่างไร</span></h2>
+
+    <div class="reviews-grid" id="reviewsGrid"><!-- rendered by JS, controlled by SHOW_MOCK_REVIEWS --></div>
+
+    <div class="reviews-cta">
+      <p>อยากให้เราช่วยแนะนำแว่นที่เหมาะกับคุณ?</p>
+      <a href="#" class="btn btn-line" data-line-cta data-source="line_click_appointment" aria-label="ปรึกษาทีม Vision Lab ผ่าน LINE — เปิดแท็บใหม่">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+        ปรึกษาทีม Vision Lab ผ่าน LINE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     APPOINTMENT CTA + SHORT FORM → LINE
+============================================================ -->
+<section class="section appointment-section reveal" id="appointment">
+  <div class="wrap">
+    <div class="appt-grid">
+      <div class="appt-copy">
+        <div class="eyebrow"><span class="num">N°08</span><span class="line"></span>APPOINTMENT</div>
+        <h2>YOUR VISION DESERVES<span class="accent"> PERSONAL ATTENTION</span></h2>
+        <p>พูดคุยกับทีม Vision Lab เพื่อขอคำแนะนำ นัดทดลองแว่น หรือนัดตรวจสายตาผ่าน LINE กรอกข้อมูลสั้นๆ ด้านขวา แล้วเราจะเตรียมข้อความให้คุณส่งต่อใน LINE ทันที</p>
+        <a href="#" class="btn btn-line" data-line-cta data-source="line_click_appointment" aria-label="นัดหมายผ่าน LINE โดยตรง — เปิดแท็บใหม่">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          นัดหมายผ่าน LINE โดยตรง
+        </a>
+      </div>
+
+      <form class="appt-form" id="apptForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="apptName">ชื่อ</label>
+            <input type="text" id="apptName" name="apptName" placeholder="ชื่อของคุณ" required>
+          </div>
+          <div class="field">
+            <label for="apptService">บริการที่สนใจ</label>
+            <select id="apptService" name="apptService">
+              <option>นัดตรวจสายตา</option>
+              <option>นัดทดลองแว่น</option>
+              <option>ปรึกษาเลือกกรอบ</option>
+              <option>ปรับแต่ง / ซ่อมกรอบ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="apptBranch">สาขา</label>
+            <select id="apptBranch" name="apptBranch">
+              <option>สาขาหลัก</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="apptDate">วันที่ต้องการ</label>
+            <input type="date" id="apptDate" name="apptDate">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="apptTime">เวลาที่สะดวก</label>
+            <input type="time" id="apptTime" name="apptTime">
+          </div>
+          <div class="field">
+            <label for="apptNote">หมายเหตุ</label>
+            <input type="text" id="apptNote" name="apptNote" placeholder="ระบุเพิ่มเติม (ถ้ามี)">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-line btn-full">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          นัดหมายผ่าน LINE
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER CTA + FOOTER
+============================================================ -->
+<section class="footer-cta reveal">
+  <div class="wrap">
+    <h2>READY TO FIND YOUR FRAME?</h2>
+    <p>ส่งรูปหน้าหรือรุ่นที่สนใจมาให้ทีม Vision Lab ช่วยแนะนำ</p>
+    <a href="#" class="btn btn-line" data-line-cta data-source="line_click_footer" aria-label="แชทกับเราทาง LINE — เปิดแท็บใหม่">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+      CHAT WITH US ON LINE
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><span class="name">Ray&nbsp;&amp;&nbsp;Co,</span></div>
+        <p>Distinctive eyewear and personalized vision care — selected to complement your face, lifestyle, and identity.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="#" class="footer-line-highlight" data-line-cta data-source="line_click_footer" aria-label="แอด LINE Official Account — เปิดแท็บใหม่">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+          LINE Official Account
+        </a>
+        <a href="#" style="color:#06C755;" id="footerLineId">@YOUR_LINE_ID</a>
+        <p id="footerPhone">โทร: 0X-XXX-XXXX</p>
+        <p id="footerEmail">hello@rayandco.example</p>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <p id="footerAddress">ที่อยู่ร้าน — โปรดแก้ไขข้อมูลจริง</p>
+        <p id="footerHours">เวลาทำการ — โปรดแก้ไขข้อมูลจริง</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#collections">Collections</a>
+        <a href="#eyewear">Eyewear</a>
+        <a href="#experience">Vision Lab</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ray &amp; Co, Vision Lab. All rights reserved.</span>
+      <span>ทุกการนัดหมายดำเนินการผ่าน LINE โดยทีมงานของเรา</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING LINE BUTTON (desktop) -->
+<a href="#" class="floating-line-btn pulse" id="floatingLineBtn" data-line-cta data-source="line_click_floating" aria-label="คุยกับเราทาง LINE — เปิดแท็บใหม่" style="position:fixed;">
+  <span class="tip">ทีมงานพร้อมช่วยเลือกแว่นที่เหมาะกับคุณ</span>
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+  คุยกับเราทาง LINE
+</a>
+
+<!-- MOBILE STICKY LINE CTA -->
+<div class="mobile-sticky-cta" id="mobileStickyCta">
+  <a href="#" class="btn btn-line" data-line-cta data-source="line_click_floating" aria-label="ปรึกษาผ่าน LINE — เปิดแท็บใหม่">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+    ปรึกษาผ่าน LINE
+  </a>
+</div>
+
+<!-- SCROLL-TRIGGERED LINE INVITE (dismissible, once per session) -->
+<div class="line-invite" id="lineInvite" role="dialog" aria-label="คำเชิญพูดคุยผ่าน LINE">
+  <button class="dismiss" id="inviteDismiss" aria-label="ปิดข้อความนี้">&times;</button>
+  <div class="badge">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.86 3.4 7.1 8 7.84V21l3.2-2.28c.6.07 1.2.11 1.8.11 5.52 0 10-3.58 10-8s-4.48-8-10-8z" fill="currentColor"/></svg>
+  </div>
+  <div>
+    <p>ทีมงานพร้อมช่วยเลือกแว่นที่เหมาะกับคุณ ทักได้เลยไม่มีข้อผูกมัด</p>
+    <div class="invite-actions">
+      <a href="#" class="btn btn-line btn-sm" data-line-cta data-source="line_click_floating" aria-label="เริ่มพูดคุยผ่าน LINE — เปิดแท็บใหม่">เริ่มพูดคุย</a>
+      <button class="btn btn-outline btn-sm" id="inviteLater">ไว้ก่อน</button>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="เลื่อนกลับขึ้นด้านบน">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/products.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/line-utils.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
